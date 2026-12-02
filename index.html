@@ -158,6 +158,14 @@ summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--dec);min-heigh
 .alt li{display:grid;grid-template-columns:max-content 1fr;gap:12px}
 .alt span{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 
+.xfer{margin-top:26px;border-radius:18px;padding:16px;background:color-mix(in srgb,var(--c-tn) 9%,var(--bg))}
+.xfer h3{font-family:var(--display);font-size:21px;margin:0 0 4px}
+.xfer .view-p{margin:0 0 10px}
+.xrows{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:8px 12px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:10px;font-size:15px}
+.xrows .xd{color:var(--muted);white-space:nowrap}
+.xrows b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.xrows .xt{font-weight:700}
+
 /* Cibo e mancanti */
 .sec{margin-bottom:24px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
 .sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 8px;font-family:var(--display);font-size:22px;font-weight:700;color:var(--city)}
@@ -251,7 +259,7 @@ const STOPS = {
   rome:{name:'Roma', sub:'Partenza da Fiumicino', c:'rome', dates:'20 dic', nights:0},
   szx:{name:'Shenzhen', sub:'Cina', c:'szx', dates:'21 – 25 dic', nights:4,
        stay:{name:'Bai Lai Ya Ju (Futian Convention and Exhibition Center, Gangxia Subway Station)',
-             note:'Room 1005, 10° piano, Tower B2, Gangxia Hui, Futian. Tel. +86 133 8036 1774. Check-in 21 dic dalle 14:00, check-out 25 dic entro le 14:00. 1 camera, 4 notti.',
+             note:'Room 1005, 10° piano, Tower B2, Gangxia Hui, Futian. Tel. +86 133 8036 1774.',
              copy:'Room 1005, 10th Floor, Tower B2, Gangxia Hui, Futian Subdistrict, Futian District, Shenzhen, Guangdong', links:[]},
        plan:'21 e 22 dic giornata intera, 24 dic mezza giornata', food:[
     {n:'Fenghuang Lou (凤凰楼)', d:'Yum cha a colazione, 2012 Hongli Rd, apre alle 08:30, attaccata al Lianhuashan Park. In programma il 21.', amap:1},
@@ -269,7 +277,10 @@ const STOPS = {
     {n:'台山佬黄鳝饭', d:'Shuiwei 6th Street, alternativa per il dopo Hong Kong del 23.', amap:22}
   ]},
   hkg:{name:'Hong Kong', sub:'In giornata da Shenzhen', c:'hkg', dates:'23 – 24 dic', nights:0, stay:false,
-       plan:'23 dic giornata intera (HK Island, Peak, Central, Happy Valley), 24 dic mezza giornata a Kowloon', food:[]},
+       plan:'23 dic giornata intera (HK Island, Peak, Central, Happy Valley), 24 dic mezza giornata a Kowloon', food:[
+    {n:'Sweet Daisy', d:'Mochi', maps:'https://maps.app.goo.gl/b4imAKQ3GbdgbtmM6'},
+    {n:'Cheun Wo Pastry', d:'Pasticceria con più sedi. Nel doc segnate anche Wan Chai e Wan Chai / Central.'}
+  ]},
   kul:{name:'Kuala Lumpur', sub:'Malesia', c:'kul', dates:'25 – 27 dic', nights:2,
        stay:{name:'Kuala Lumpur International Hotel', links:[{label:'Maps', href:'https://maps.app.goo.gl/jtmKj9fdN1QH4SCu7', icon:'pin'}, {label:'File su Drive', href:'https://drive.google.com/file/d/1Zom95J7pDa_Ow5Phtw_Y439ItGBV30ur/view?usp=drive_link', icon:'doc'}]},
        plan:'25 dic mezza giornata, 26 dic giornata intera, partenza 27 dic', food:[],
@@ -279,8 +290,9 @@ const STOPS = {
   tn:{name:'Taman Negara', sub:'Parco nazionale, Pahang', c:'tn', dates:'27 – 28 dic', nights:1,
        stay:{name:'Mutiara Taman Negara', note:'Check-in 27 dic, check-out 28 dic', links:[{label:'Booking', href:'https://www.booking.com/Share-XoSEBJ', icon:'ext'}, {label:'File su Drive', href:'https://drive.google.com/file/d/1aQen4NWKxUREAEfdx98nwlMPTBmzCzdV/view?usp=drive_link', icon:'doc'}]},
        plan:'27 e 28 dic mezza giornata, partenza 28 dic', food:[]},
-  cam:{name:'Cameron Highlands', sub:'Mossy Forest', c:'cam', dates:'28 – 29 dic', nights:1, stay:null, plan:'1 giornata intera + 1 mezza giornata', food:[],
-       extra:[{text:'Piano giornate a Cameron Highlands', status:'verificare', note:'Il doc prevede 1 giornata intera + 1 mezza, ma la tappa è di 1 sola notte (28 sera – 29 mattina).'}]},
+  cam:{name:'Cameron Highlands', sub:'Tanah Rata, Mossy Forest', c:'cam', dates:'28 – 29 dic', nights:1,
+       stay:{name:'Heritage Hotel Cameron Highlands', note:'Jalan Gereja, 39000 Tanah Rata, Pahang. Tel. +60 5 491 3888.', copy:'Heritage Hotel, Jalan Gereja, 39000 Tanah Rata, Pahang, Malaysia', links:[]},
+       plan:'1 giornata intera + 1 mezza giornata. Con il transfer: arrivo il 28 dopo la partenza delle 14:00 da Kuala Tahan, il 29 liberi fino alle 17:00.', food:[]},
   gt:{name:'George Town', sub:'Penang', c:'gt', dates:'29 – 31 dic', nights:2, stay:null, plan:'1 giornata intera + 1 mezza giornata', food:[
     {n:'Ten Sek', d:'Cinese tradizionale, tanti piatti da condividere. Una delle esperienze più rappresentative di Penang. Arrivare prima dell’apertura per evitare la coda.', maps:'https://maps.app.goo.gl/Nw3L4m3yrXv3TdZ76'},
     {n:'Siam Road', d:'Char kway teow stile pad thai con gamberi. Consigliato Michelin, possibili code.', maps:'https://maps.app.goo.gl/Pr2vp5gCSRZWQ64X8'},
@@ -305,14 +317,23 @@ const LEGS = {
   'rm-sz':{to:'szx', mode:'flight', text:'Volo HU438 Roma Fiumicino → Shenzhen', when:'Partenza 20 dic alle 10:20 (ora di Roma), arrivo 21 dic alle 05:00 (ora di Shenzhen)', note:'Hainan Airlines, volo diretto.'},
   'sz-hk':{to:'hkg', mode:'train', text:'Treno Futian → Kowloon West, e ritorno', when:'23 dic, andata e ritorno in giornata', status:'manca', note:'Orari e biglietti non ancora nel documento.'},
   'sz-kl':{to:'kul', mode:'flight', text:'Volo AirAsia AK127 per Kuala Lumpur', when:'25 dic, partenza 11:25, arrivo 15:35', note:'Bagagli: 3 in stiva inclusi, 2 solo bagaglio a mano.'},
-  'kl-tn':{to:'tn', mode:'transfer', text:'Transfer per Taman Negara', when:'27 dic, partenza mattina, circa 5 ore fino al villaggio', status:'manca', note:'Mezzo e orari da definire.'},
-  'tn-cam':{to:'cam', mode:'transfer', text:'Taman Negara → Cameron Highlands', when:'28 dic, ripartenza pomeriggio', status:'manca', note:'Mezzo e orari da definire.'},
-  'cam-gt':{to:'gt', mode:'transfer', text:'Cameron Highlands → George Town', when:'29 dic, ripartenza mattina, arrivo in serata', status:'manca', note:'Mezzo e orari da definire.'},
+  'kl-tn':{to:'tn', mode:'transfer', text:'Transfer privato KL → Kuala Tahan', when:'27 dic, partenza alle 05:30 o alle 06:00, circa 5 ore fino al villaggio', status:'decidere', note:'Hyundai Staria di KL Starex (Mikael), RM1000. Orario di partenza da fissare con Mikael. Saldo di RM2600 al momento del ritiro, con Wise, PayPal o contanti.'},
+  'tn-cam':{to:'cam', mode:'transfer', text:'Transfer privato Kuala Tahan → Cameron Highlands', when:'28 dic, partenza alle 14:00', note:'Stesso furgone e autista, RM1000.'},
+  'cam-gt':{to:'gt', mode:'transfer', text:'Transfer privato Cameron Highlands → George Town', when:'29 dic, partenza alle 17:00', note:'Stesso furgone e autista, RM900.'},
   'gt-lgk':{to:'lgk', mode:'boat', text:'George Town → Langkawi', when:'31 dic', status:'manca', note:'Mezzo e orario da scegliere.'},
   'lgk-kl':{to:'kul2', mode:'flight', text:'Langkawi → Kuala Lumpur', when:'3 gen, ripartenza mattina', status:'manca', note:'Mezzo e orari da definire.'},
   'kl-dxb':{to:'rome', mode:'flight', text:'Volo Emirates EK345 Kuala Lumpur → Dubai', when:'5 gen, partenza 10:15, arrivo 13:20 (ora di Dubai)', note:'Diretto, Airbus A350-900, 7 h 05 min, Economy Flex. Confermato.'},
   'dxb-it':{to:'rome', mode:'flight', text:'Volo Dubai → Roma o Milano', when:'5 gen', status:'manca', note:'Il volo da Dubai per l’Italia non è ancora nel documento.'}
 };
+const TRANSFER = {
+  op:'KL Starex Transportations', who:'Mikael, su WhatsApp', van:'Hyundai Staria, stesso furgone e autista per tutti e tre i viaggi',
+  rows:[['27 dic','KL → Kuala Tahan','RM1000'],['28 dic','Kuala Tahan → Cameron Highlands','RM1000'],['29 dic','Cameron Highlands → George Town','RM900']],
+  total:'RM2900', incl:'Pedaggi, carburante, alloggio dell’autista e acqua inclusi. Prenotazione confermata il 20 nov.',
+  pay:['Acconto RM300 una settimana prima del primo transfer, quindi entro il 20 dic, via Wise o PayPal (commissioni incluse). I dati per il pagamento li manda Mikael.',
+       'Saldo RM2600 al ritiro del 27 dic, con Wise, PayPal o contanti.',
+       'Dati di autista e furgone 2 giorni prima del primo transfer, il 25 dic.']
+};
+const TODO = [{group:'tn', text:'Acconto transfer RM300 a Mikael', status:'manca', note:'Entro il 20 dic, via Wise o PayPal.', go:'tappe'}];
 const PROG = (text, note) => ({type:'do', text: text||'Programma della giornata', status:'manca', note: note||'Cosa fare: da definire.'});
 
 const DAYS = [
@@ -355,13 +376,14 @@ const DAYS = [
   {d:'2026-12-25', stop:'kul', sleep:'kul', title:'Volo per Kuala Lumpur', tags:['Natale'], items:[
     {t:['07:30','08:00'], type:'transfer', text:'Check-out e trasferimento all’aeroporto di Bao’an', links:[['Aeroporto',0]]},
     {leg:'sz-kl', t:['11:25','15:35']},
+    {type:'transfer', text:'Arrivano i dati di autista e furgone', note:'Mikael di KL Starex li manda 2 giorni prima del primo transfer.'},
     {type:'transfer', text:'Aeroporto → hotel con Grab XL (6 posti)', note:'Circa RM75–120 o più a macchina. Verificare lo spazio per cinque persone e bagagli.'},
     PROG('Mezza giornata a Kuala Lumpur', 'Arrivo alle 15:35. Cosa fare: da definire.')
   ]},
   {d:'2026-12-26', stop:'kul', sleep:'kul', title:'Kuala Lumpur', tags:['S. Stefano'], items:[PROG('Giornata intera a Kuala Lumpur')]},
   {d:'2026-12-27', stop:'tn', sleep:'tn', title:'Verso la giungla di Taman Negara', items:[{leg:'kl-tn'}, PROG('Mezza giornata a Taman Negara'), {type:'boat', text:'Navigazione sul fiume Tembeling', status:'decidere', note:'Nel documento è “in forse”.'}]},
-  {d:'2026-12-28', stop:'tn', sleep:'cam', title:'Taman Negara, poi Cameron Highlands', items:[PROG('Mezza giornata a Taman Negara', 'Check-out dal Mutiara. Cosa fare: da definire.'), {leg:'tn-cam'}]},
-  {d:'2026-12-29', stop:'cam', sleep:'gt', title:'Mossy Forest e arrivo a Penang', items:[{type:'do', text:'Mossy Forest', status:'decidere', note:'Quando andarci: il 28 sera o il 29 mattina, prima di ripartire?'}, {leg:'cam-gt'}, {type:'eat', text:'Cena a George Town', note:'5 posti salvati.', go:'cibo', stop:'gt'}]},
+  {d:'2026-12-28', stop:'tn', sleep:'cam', title:'Taman Negara, poi Cameron Highlands', items:[PROG('Mezza giornata a Taman Negara', 'Check-out dal Mutiara. Cosa fare: da definire.'), {leg:'tn-cam', t:['14:00']}]},
+  {d:'2026-12-29', stop:'cam', sleep:'gt', title:'Mossy Forest e arrivo a Penang', items:[{type:'do', text:'Giornata a Cameron Highlands e Mossy Forest', note:'Liberi fino al transfer delle 17:00.'}, {leg:'cam-gt', t:['17:00']}, {type:'eat', text:'Cena a George Town', note:'5 posti salvati.', go:'cibo', stop:'gt'}]},
   {d:'2026-12-30', stop:'gt', sleep:'gt', title:'George Town', items:[PROG('Giornata intera a George Town'), {type:'eat', text:'Dove mangiare', note:'5 posti salvati.', go:'cibo', stop:'gt'}]},
   {d:'2026-12-31', stop:'gt', sleep:'lgk', title:'Penang, poi Langkawi', tags:['San Silvestro'], items:[PROG('Mezza giornata a George Town'), {leg:'gt-lgk'}, {type:'party', stop:'lgk', text:'Notte di Capodanno a Langkawi', status:'manca', note:'Dove festeggiare: da definire.'}]},
   {d:'2027-01-01', stop:'lgk', sleep:'lgk', title:'Langkawi', tags:['Capodanno'], items:[PROG('Giornata a Langkawi'), {type:'eat', text:'Dove mangiare', note:'5 posti salvati.', go:'cibo', stop:'lgk'}]},
@@ -404,6 +426,7 @@ function buildMissing(){
     else if(it.status) groups[it.stop||day.stop].push({text:it.text, status:it.status, note:it.note, day});
   }));
   Object.entries(LEGS).forEach(([k,l]) => { if(!usedLegs.has(k) && l.status) groups[l.to].push({text:l.text, status:l.status, note:l.note, go:'tappe'}); });
+  TODO.forEach(t => groups[t.group].push(t));
   return groups;
 }
 const MISSING = buildMissing();
@@ -617,7 +640,12 @@ function renderStops(){
       '<div class="stop-sub">'+esc(s.sub||'')+'</div>'+nights+'<div class="stop-rows">'+stay+plan+tips+food+'</div></div></div>';
   });
   html += legHTML('kl-dxb') + legHTML('dxb-it');
+  const X = TRANSFER;
+  const xfer = '<section class="xfer" id="transfer"><h3>Transfer privato, 27 – 29 dic</h3><p class="view-p">'+esc(X.op)+', '+esc(X.who)+'. '+esc(X.van)+'.</p>'+
+    '<div class="xrows">'+X.rows.map(r => '<span class="xd">'+esc(r[0])+'</span><span>'+esc(r[1])+'</span><b>'+esc(r[2])+'</b>').join('')+'<span class="xd"></span><span class="xt">Totale</span><b class="xt">'+esc(X.total)+'</b></div>'+
+    '<p class="it-note">'+esc(X.incl)+'</p><ul class="tips">'+X.pay.map(t => '<li>'+esc(t)+'</li>').join('')+'</ul></section>';
   html += '<div class="node end" style="--city:var(--c-rome)"><b>Roma o Milano</b> <span class="stop-sub">arrivo 5 gennaio</span></div></div>';
+  html += xfer;
   document.getElementById('v-tappe').innerHTML = html;
 }
 
