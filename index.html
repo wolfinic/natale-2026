@@ -102,6 +102,7 @@ button{font:inherit;color:inherit}
 .tm{display:grid;align-content:start;padding-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tm b{font-size:15px;font-weight:700;color:var(--city)}
 .tm span{font-size:13px;color:var(--muted)}
+.tl{font-size:13px;font-weight:700;color:var(--city)}
 .dsub{font-size:15px;font-weight:600;margin-top:2px}
 .dintro{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.45}
 .tips{margin:4px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.45}
@@ -254,6 +255,7 @@ const ST_LABEL = {manca:'Manca', decidere:'Da decidere', verificare:'Da verifica
 const pill = (s) => s ? '<span class="st '+s+'">'+ST_LABEL[s]+'</span>' : '';
 
 /* ===== Dati (fonte: Programma di viaggio - Malaysia.docx) ===== */
+const GM = (q) => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const AMAP = ["https://uri.amap.com/search?keyword=%E6%B7%B1%E5%9C%B3%E5%AE%9D%E5%AE%89%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E5%87%A4%E5%87%B0%E6%A5%BC%20%E7%BA%A2%E8%8D%94%E8%B7%AF&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E7%82%B9%E9%83%BD%E5%BE%B7%20%E7%9A%87%E5%B2%97%E6%9D%91&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E8%8E%B2%E8%8A%B1%E5%B1%B1%E5%85%AC%E5%9B%AD&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%B7%B1%E5%9C%B3%E5%A6%87%E5%84%BF%E5%A4%A7%E5%8E%A6&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E5%A4%A7%E5%94%90%E9%9D%93%E6%B1%A4%20%E7%BA%A2%E8%8D%94%E8%A5%BF%E8%B7%AF&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E5%B2%97%E5%8E%A6%E5%8C%97%E5%9C%B0%E9%93%81%E7%AB%99&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E5%B9%B3%E5%AE%89%E9%87%91%E8%9E%8D%E4%B8%AD%E5%BF%83&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%B7%B1%E5%9C%B3%E5%B8%82%E6%B0%91%E4%B8%AD%E5%BF%83&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E5%8D%96%E9%B1%BC%E4%BD%AC%E7%A0%82%E9%94%85%E7%B2%A5%20%E6%A2%85%E6%9D%91%E8%B7%AF&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E5%85%B4%E5%AE%81%E5%AE%A2%E5%AE%B6%E8%8F%9C%E9%A6%86%20%E6%A2%85%E6%9D%91%E8%B7%AF&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%98%9F%E6%B2%B3COCOPark%20%E7%A6%8F%E7%94%B0&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%BD%93%E4%BB%A3%E8%89%BA%E6%9C%AF%E4%B8%8E%E5%9F%8E%E5%B8%82%E8%A7%84%E5%88%92%E9%A6%86&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E8%B5%9B%E6%A0%BC%E7%94%B5%E5%AD%90%E5%B8%82%E5%9C%BA&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%8F%AD%E9%98%B3%E8%80%81%E4%BA%8C%E7%B2%BF%E6%9D%A1%E6%B1%A4%20%E4%B8%9C%E5%9B%AD%E8%B7%AF&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E5%8D%8E%E4%BE%A8%E5%9F%8E%E5%88%9B%E6%84%8F%E6%96%87%E5%8C%96%E5%9B%AD&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%B5%B7%E4%B8%8A%E4%B8%96%E7%95%8C%E6%96%87%E5%8C%96%E8%89%BA%E6%9C%AF%E4%B8%AD%E5%BF%83&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%B5%B7%E4%B8%8A%E4%B8%96%E7%95%8C%20%E6%98%8E%E5%8D%8E%E8%BD%AE&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%96%B0%E8%AE%B0%E5%AE%A2%E5%AE%B6%E5%91%B3%E9%81%93%20%E5%85%AC%E5%9B%AD%E8%B7%AF&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%BD%AE%E9%A6%99%E5%9B%9B%E6%B5%B7%20%E5%8D%97%E5%B1%B1&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%B6%A6%E5%9B%AD%E5%9B%9B%E5%AD%A3%E6%A4%B0%E5%AD%90%E9%B8%A1&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E5%9D%A4%E8%AE%B0%E5%85%84%E5%BC%9F%E7%89%9B%E8%82%89%E5%BA%97&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E5%8F%B0%E5%B1%B1%E4%BD%AC%E9%BB%84%E9%B3%9D%E9%A5%AD%20%E6%B0%B4%E5%9B%B4&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E7%A6%8F%E7%94%B0%E7%AB%99&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%B7%B1%E5%9C%B3%E6%B9%BE%E6%96%87%E5%8C%96%E5%B9%BF%E5%9C%BA&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%B7%B1%E5%9C%B3%E4%BA%BA%E6%89%8D%E5%85%AC%E5%9B%AD&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E5%B0%8F%E7%B1%B3%E6%B1%BD%E8%BD%A6%20%E4%BA%BA%E6%89%8D%E5%85%AC%E5%9B%AD&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%B7%B1%E5%9C%B3%E4%B8%87%E8%B1%A1%E5%A4%A9%E5%9C%B0&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E5%8D%8E%E4%B8%BA%E5%85%A8%E7%90%83%E6%97%97%E8%88%B0%E5%BA%97%20%E4%B8%87%E8%B1%A1%E5%A4%A9%E5%9C%B0&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E8%94%9A%E6%9D%A5%E4%B8%AD%E5%BF%83%20%E4%B8%87%E8%B1%A1%E5%A4%A9%E5%9C%B0&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%BD%AE%E6%B1%95%E5%A4%A7%E7%9B%AE%E7%89%9B%E8%82%89&city=0755&view=map&src=natale2026&callnative=1", "https://uri.amap.com/search?keyword=%E6%BD%AE%E5%8F%91%E6%BD%AE%E6%B1%95%E7%89%9B%E8%82%89&city=0755&view=map&src=natale2026&callnative=1"];
 const STOPS = {
   rome:{name:'Roma', sub:'Partenza da Fiumicino', c:'rome', dates:'20 dic', nights:0},
@@ -283,7 +285,17 @@ const STOPS = {
   ]},
   kul:{name:'Kuala Lumpur', sub:'Malesia', c:'kul', dates:'25 – 27 dic', nights:2,
        stay:{name:'Kuala Lumpur International Hotel', links:[{label:'Maps', href:'https://maps.app.goo.gl/jtmKj9fdN1QH4SCu7', icon:'pin'}, {label:'File su Drive', href:'https://drive.google.com/file/d/1Zom95J7pDa_Ow5Phtw_Y439ItGBV30ur/view?usp=drive_link', icon:'doc'}]},
-       plan:'25 dic mezza giornata, 26 dic giornata intera, partenza 27 dic', food:[],
+       plan:'25 dic mezza giornata, 26 dic giornata intera, partenza 27 dic', food:[
+    {n:'Congkak (Bib)', d:'Malese, 24 Jalan Beremi, Bukit Bintang. Nasi ambeng da condividere, si sceglie la misura in base al gruppo. Prenotabile. Cena del 25.', maps:GM('Congkak 24 Jalan Beremi Bukit Bintang Kuala Lumpur')},
+    {n:'Sin Kiew Yee Shin Kee Beef Noodles (Bib)', d:'7A Jalan Tun Tan Cheng Lock, Chinatown. Noodles di manzo dal 1949, 10:30–16:30, chiuso il mercoledì, solo contanti. Brunch del 26.', maps:GM('Sin Kiew Yee Shin Kee Beef Noodles Jalan Tun Tan Cheng Lock Kuala Lumpur')},
+    {n:'Anak Baba (Bib)', d:'Peranakan, 159 Jalan Sultan Abdul Samad, Brickfields. Nasi lemak con ayam goreng kunyit. Tutti i giorni 7–22. Pranzo del 26.', maps:GM('Anak Baba 159 Jalan Sultan Abdul Samad Brickfields Kuala Lumpur')},
+    {n:'De. Wan 1958 (Bib)', d:'Malese di Chef Wan, The LINC KL, 360 Jalan Tun Razak, piano 2. Insalata di pomelo, bakar bakar alla brace. Prenotabile. Cena del 26.', maps:GM('De. Wan 1958 The LINC KL Jalan Tun Razak Kuala Lumpur')},
+    {n:'Roti by d’Tandoor (Bib)', d:'Indiano del nord, 82 Jalan Damai, off Jalan Ampang, vicino alle Petronas. Butter chicken masala, naan, kulfi. Domenica 11–22:30. Pranzo del 3.', maps:GM('Roti by d Tandoor 82 Jalan Damai Kuala Lumpur')},
+    {n:'Gulainya (Bib)', d:'Peranakan, 44-G Plaza Damansara, Bukit Damansara. Ricette di famiglia, tavoli anche all’aperto. Martedì–domenica. Cena del 3.', maps:GM('Gulainya Plaza Damansara Kuala Lumpur')},
+    {n:'MTR 1924 (Bib)', d:'Indiano vegetariano del sud, 69 Jalan Thambipillay, Brickfields. Masala dosa e uddin vada. Tutti i giorni 8–22:30. Colazione del 4.', maps:GM('MTR 1924 Jalan Thambipillay Brickfields Kuala Lumpur')},
+    {n:'Aliyaa (Bib)', d:'Srilankese, 48 Jalan Medan Setia 2, Bukit Damansara. Granchio intero, gamberi Negombo all’ananas, kuliyal. Tutti i giorni 12–15 e 18–23. Pranzo del 4.', maps:GM('Aliyaa 48 Jalan Medan Setia 2 Bukit Damansara Kuala Lumpur')},
+    {n:'Dewakan (2 stelle)', d:'Malese contemporanea, 48° piano della Naza Tower, Platinum Park, KLCC. Menu degustazione, vista sulla città. Lunedì–sabato 18–23:30. Opzione per l’ultima sera, il 4.', maps:GM('Dewakan Naza Tower Platinum Park Kuala Lumpur')}
+  ],
        tips:['Aeroporto–hotel: Grab XL (6 posti), circa RM75–120 o più a macchina. Verificare lo spazio per cinque persone e bagagli.',
              'Metro e bus: una Touch ’n Go fisica a testa (RM10) allo sportello Rapid KL, caricata con RM20. Si passa in entrata e in uscita e la corsa (metro RM1–6) viene scalata in automatico. Ricaricare al bisogno, nessun abbonamento, Apple Wallet non supportato.',
              'Grab in città: versione 6 posti, circa RM15–30 a macchina, da dividere in cinque.']},
@@ -333,7 +345,8 @@ const TRANSFER = {
        'Saldo RM2600 al ritiro del 27 dic, con Wise, PayPal o contanti.',
        'Dati di autista e furgone 2 giorni prima del primo transfer, il 25 dic.']
 };
-const TODO = [{group:'tn', text:'Acconto transfer RM300 a Mikael', status:'manca', note:'Entro il 20 dic, via Wise o PayPal.', go:'tappe'}];
+const TODO = [{group:'tn', text:'Acconto transfer RM300 a Mikael', status:'manca', note:'Entro il 20 dic, via Wise o PayPal.', go:'tappe'},
+  {group:'kul', text:'Prenotazioni a Kuala Lumpur', status:'manca', note:'Tavolo da Congkak il 25 e da De. Wan 1958 il 26, biglietti per The View at 118 il 26 verso le 17:00.', go:'cibo', stop:'kul'}];
 const PROG = (text, note) => ({type:'do', text: text||'Programma della giornata', status:'manca', note: note||'Cosa fare: da definire.'});
 
 const DAYS = [
@@ -378,9 +391,20 @@ const DAYS = [
     {leg:'sz-kl', t:['11:25','15:35']},
     {type:'transfer', text:'Arrivano i dati di autista e furgone', note:'Mikael di KL Starex li manda 2 giorni prima del primo transfer.'},
     {type:'transfer', text:'Aeroporto → hotel con Grab XL (6 posti)', note:'Circa RM75–120 o più a macchina. Verificare lo spazio per cinque persone e bagagli.'},
-    PROG('Mezza giornata a Kuala Lumpur', 'Arrivo alle 15:35. Cosa fare: da definire.')
+    {t:['Sera'], type:'sleep', text:'Check-in al Kuala Lumpur International Hotel', note:'Zona Chow Kit / Kampung Baru, 6 minuti a piedi dalla stazione Chow Kit.'},
+    {t:['20:00'], type:'eat', text:'Cena da Congkak (Bib)', note:'Malese, 24 Jalan Beremi, Bukit Bintang. Nasi ambeng da condividere, si sceglie la misura in base al gruppo. Il venerdì aperto fino alle 23. Prenotabile.', gmaps:[['Congkak','Congkak 24 Jalan Beremi Bukit Bintang Kuala Lumpur']]},
+    {t:['Dopo'], type:'do', text:'Jalan Alor e luci di Natale al Pavilion', gmaps:[['Jalan Alor','Jalan Alor Bukit Bintang Kuala Lumpur'],['Pavilion','Pavilion Kuala Lumpur']]}
   ]},
-  {d:'2026-12-26', stop:'kul', sleep:'kul', title:'Kuala Lumpur', tags:['S. Stefano'], items:[PROG('Giornata intera a Kuala Lumpur')]},
+  {d:'2026-12-26', stop:'kul', sleep:'kul', title:'Kuala Lumpur', tags:['S. Stefano'], sub:'Batu Caves, Chinatown, Merdeka 118 al tramonto', items:[
+    {t:['07:30'], type:'do', text:'Batu Caves', note:'Ingresso gratuito. Spalle e ginocchia coperte, per tutti. Meglio presto, prima del caldo.', gmaps:[['Batu Caves','Batu Caves Selangor']]},
+    {t:['10:30'], type:'eat', text:'Brunch da Sin Kiew Yee Shin Kee (Bib)', note:'7A Jalan Tun Tan Cheng Lock, Chinatown. Noodles di manzo dal 1949, in brodo o asciutti. Solo contanti.', gmaps:[['Sin Kiew Yee','Sin Kiew Yee Shin Kee Beef Noodles Jalan Tun Tan Cheng Lock Kuala Lumpur']]},
+    {t:['11:30','13:30'], type:'do', text:'Giro a piedi del centro storico', note:'Petaling Street, Kwai Chai Hong, Central Market, Masjid Jamek, Merdeka Square.', gmaps:[['Kwai Chai Hong','Kwai Chai Hong Kuala Lumpur'],['Merdeka Square','Merdeka Square Kuala Lumpur']]},
+    {t:['13:30'], type:'eat', text:'Pranzo da Anak Baba (Bib)', note:'Peranakan, 159 Jalan Sultan Abdul Samad, Brickfields (Little India). Da provare il nasi lemak con ayam goreng kunyit.', gmaps:[['Anak Baba','Anak Baba 159 Jalan Sultan Abdul Samad Brickfields Kuala Lumpur']]},
+    {t:['14:30','16:30'], type:'sleep', text:'Riposo in hotel', note:'Domani il transfer parte all’alba.'},
+    {t:['17:00','19:00'], type:'do', text:'The View at 118, Merdeka 118 al tramonto', note:'Aperto dal 15 dic 2026, 10–22, ultimo ingresso alle 21. RM160 nel weekend, ingresso a orario: biglietti online. Entrata nel 118 Mall, MRT Merdeka.', gmaps:[['Merdeka 118','Merdeka 118 Kuala Lumpur']]},
+    {t:['19:30'], type:'eat', text:'Cena da De. Wan 1958 (Bib)', note:'Malese di Chef Wan, The LINC KL, 360 Jalan Tun Razak, piano 2. Insalata di pomelo con guance di gambero, poi bakar bakar alla brace con le salse dello chef. Porzioni da condividere. Prenotabile.', gmaps:[['De. Wan 1958','De. Wan 1958 The LINC KL Jalan Tun Razak Kuala Lumpur']]},
+    {t:['22:00'], type:'sleep', text:'A letto presto', note:'Transfer per Taman Negara alle 05:30 o alle 06:00.'}
+  ]},
   {d:'2026-12-27', stop:'tn', sleep:'tn', title:'Verso la giungla di Taman Negara', items:[{leg:'kl-tn'}, PROG('Mezza giornata a Taman Negara')]},
   {d:'2026-12-28', stop:'tn', sleep:'cam', title:'Taman Negara, poi Cameron Highlands', items:[PROG('Mezza giornata a Taman Negara', 'Check-out dal Mutiara. Cosa fare: da definire.'), {leg:'tn-cam', t:['14:00']}]},
   {d:'2026-12-29', stop:'cam', sleep:'gt', title:'Mossy Forest e arrivo a Penang', items:[{type:'do', text:'Giornata a Cameron Highlands e Mossy Forest', note:'Liberi fino al transfer delle 17:00.'}, {leg:'cam-gt', t:['17:00']}, {type:'eat', text:'Cena a George Town', note:'5 posti salvati.', go:'cibo', stop:'gt'}]},
@@ -388,9 +412,18 @@ const DAYS = [
   {d:'2026-12-31', stop:'gt', sleep:'lgk', title:'Penang, poi Langkawi', tags:['San Silvestro'], items:[PROG('Mezza giornata a George Town'), {leg:'gt-lgk'}, {type:'party', stop:'lgk', text:'Notte di Capodanno a Langkawi', status:'manca', note:'Dove festeggiare: da definire.'}]},
   {d:'2027-01-01', stop:'lgk', sleep:'lgk', title:'Langkawi', tags:['Capodanno'], items:[PROG('Giornata a Langkawi'), {type:'eat', text:'Dove mangiare', note:'5 posti salvati.', go:'cibo', stop:'lgk'}]},
   {d:'2027-01-02', stop:'lgk', sleep:'lgk', title:'Langkawi', items:[PROG('Giornata a Langkawi'), {type:'eat', text:'Dove mangiare', note:'5 posti salvati.', go:'cibo', stop:'lgk'}]},
-  {d:'2027-01-03', stop:'lgk', sleep:'kul2', title:'Rientro a Kuala Lumpur', items:[{leg:'lgk-kl'}]},
-  {d:'2027-01-04', stop:'kul2', sleep:'kul2', title:'Ultimo giorno a Kuala Lumpur', items:[PROG('Giornata a Kuala Lumpur')]},
-  {d:'2027-01-05', stop:'kul2', sleep:null, title:'Volo di ritorno', items:[{leg:'kl-dxb', t:['10:15','13:20']}, {leg:'dxb-it'}]}
+  {d:'2027-01-03', stop:'kul2', sleep:'kul2', title:'Rientro a Kuala Lumpur', sub:'Petronas e cucina peranakan', items:[{leg:'lgk-kl'},
+    {t:['Pranzo'], type:'eat', text:'Roti by d’Tandoor (Bib)', note:'Indiano del nord, 82 Jalan Damai, off Jalan Ampang, vicino alle Petronas. Butter chicken masala, naan, kulfi. La domenica aperto senza pausa 11–22:30.', gmaps:[['d’Tandoor','Roti by d Tandoor 82 Jalan Damai Kuala Lumpur']]},
+    {t:['Pomeriggio'], type:'do', text:'Petronas Skybridge e osservatorio, poi KLCC Park', note:'Il lunedì è chiuso: oggi è l’unica occasione. Circa RM127 a persona.', status:'decidere', gmaps:[['Petronas','Petronas Twin Towers Kuala Lumpur']]},
+    {t:['Cena'], type:'eat', text:'Gulainya (Bib)', note:'Peranakan, 44-G Plaza Damansara, Bukit Damansara. Ricette di famiglia, tavoli anche all’aperto.', gmaps:[['Gulainya','Gulainya Plaza Damansara Kuala Lumpur']]}
+  ]},
+  {d:'2027-01-04', stop:'kul2', sleep:'kul2', title:'Ultimo giorno a Kuala Lumpur', sub:'Brickfields, templi e musei', intro:'Lunedì: Petronas chiuse.', items:[
+    {t:['Colazione'], type:'eat', text:'MTR 1924 (Bib)', note:'Indiano vegetariano del sud, 69 Jalan Thambipillay, Brickfields. Masala dosa e uddin vada. Tutti i giorni 8–22:30.', gmaps:[['MTR 1924','MTR 1924 Jalan Thambipillay Brickfields Kuala Lumpur']]},
+    {t:['Mattina'], type:'do', text:'Thean Hou Temple, Islamic Arts Museum, Moschea Nazionale', gmaps:[['Thean Hou','Thean Hou Temple Kuala Lumpur'],['Islamic Arts Museum','Islamic Arts Museum Malaysia']]},
+    {t:['Pranzo'], type:'eat', text:'Aliyaa (Bib)', note:'Srilankese, 48 Jalan Medan Setia 2, Bukit Damansara. Granchio intero, gamberi Negombo al sugo d’ananas, kuliyal. Piccante, ma lo chef lo regola.', gmaps:[['Aliyaa','Aliyaa 48 Jalan Medan Setia 2 Bukit Damansara Kuala Lumpur']]},
+    {t:['Cena'], type:'party', text:'Cena d’addio', status:'decidere', note:'Dewakan (2 stelle, 48° piano della Naza Tower, aperto il lunedì 18–23:30, menu degustazione) oppure una cena Bib.', gmaps:[['Dewakan','Dewakan Naza Tower Platinum Park Kuala Lumpur']]}
+  ]},
+  {d:'2027-01-05', stop:'kul2', sleep:null, title:'Volo di ritorno', items:[{t:['06:45'], type:'transfer', text:'Grab per l’aeroporto KLIA', note:'Circa un’ora di strada.'}, {leg:'kl-dxb', t:['10:15','13:20']}, {leg:'dxb-it'}]}
 ];
 
 const DOC_URL = 'https://docs.google.com/document/d/1Ulpk-UXLIDt4eeCaergt1WrWdsOo_rnb/edit';
@@ -547,7 +580,9 @@ const sceneRO = new ResizeObserver(drawScene); sceneRO.observe(sceneBox);
 }
 
 /* ===== Vista Giorni ===== */
-const lead = (it, icon) => it.t ? '<span class="tm"><b>'+esc(it.t[0])+'</b>'+(it.t[1] ? '<span>'+esc(it.t[1])+'</span>' : '')+'</span>' : '<span class="ic">'+svg(icon)+'</span>';
+const isClock = (it) => it.t && /^\d/.test(it.t[0]);
+const tlabel = (it) => it.t && !isClock(it) ? '<div class="tl">'+esc(it.t[0])+'</div>' : '';
+const lead = (it, icon) => isClock(it) ? '<span class="tm"><b>'+esc(it.t[0])+'</b>'+(it.t[1] ? '<span>'+esc(it.t[1])+'</span>' : '')+'</span>' : '<span class="ic">'+svg(icon)+'</span>';
 /* Amap: su telefono il bottone apre l'app (AMap Global / 高德地图), "Web" apre il sito; sul computer sito + "Copia" del nome cinese */
 const UA = navigator.userAgent || '';
 const IS_IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -570,13 +605,13 @@ const amapLinks = (links) => links && links.length ? links.map(x => {
 function itemHTML(it){
   if(it.leg){
     const l = LEGS[it.leg];
-    return '<li class="it">'+lead(it, l.mode)+'<div class="it-body"><div class="it-text">'+esc(l.text)+'</div><div class="it-when">'+esc(l.when)+'</div>'+
+    return '<li class="it">'+lead(it, l.mode)+'<div class="it-body">'+tlabel(it)+'<div class="it-text">'+esc(l.text)+'</div><div class="it-when">'+esc(l.when)+'</div>'+
       (l.status || l.link ? '<div class="row">'+pill(l.status)+(l.link ? '<a class="lnk" href="'+esc(l.link.href)+'" target="_blank" rel="noopener">'+esc(l.link.label)+svg('ext')+'</a>' : '')+'</div>' : '')+
       (l.note ? '<div class="it-note">'+esc(l.note)+'</div>' : '')+'</div></li>';
   }
   const btn = it.go ? '<button class="lnk" type="button" data-go="'+it.go+'"'+(it.stop?' data-stop="'+it.stop+'"':'')+'>'+(it.go==='cibo'?'Vedi i posti':'Vedi tappe')+'</button>' : '';
-  const lk = amapLinks(it.links);
-  return '<li class="it">'+lead(it, it.type)+'<div class="it-body"><div class="it-text">'+esc(it.text)+'</div>'+
+  const lk = amapLinks(it.links) + (it.gmaps ? it.gmaps.map(g => '<a class="lnk" href="'+esc(GM(g[1]))+'" target="_blank" rel="noopener">'+svg('pin')+esc(g[0])+'</a>').join('') : '');
+  return '<li class="it">'+lead(it, it.type)+'<div class="it-body">'+tlabel(it)+'<div class="it-text">'+esc(it.text)+'</div>'+
     (it.note ? '<div class="it-note">'+esc(it.note)+'</div>' : '')+
     (it.status || btn || lk ? '<div class="row">'+pill(it.status)+btn+lk+'</div>' : '')+'</div></li>';
 }
