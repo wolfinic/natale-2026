@@ -287,7 +287,7 @@ const STOPS = {
        tips:['Aeroporto–hotel: Grab XL (6 posti), circa RM75–120 o più a macchina. Verificare lo spazio per cinque persone e bagagli.',
              'Metro e bus: una Touch ’n Go fisica a testa (RM10) allo sportello Rapid KL, caricata con RM20. Si passa in entrata e in uscita e la corsa (metro RM1–6) viene scalata in automatico. Ricaricare al bisogno, nessun abbonamento, Apple Wallet non supportato.',
              'Grab in città: versione 6 posti, circa RM15–30 a macchina, da dividere in cinque.']},
-  tn:{name:'Taman Negara', sub:'Parco nazionale, Pahang', c:'tn', dates:'27 – 28 dic', nights:1,
+  tn:{name:'Taman Negara', sub:'Parco nazionale, Pahang', c:'tn', dates:'27 – 28 dic', nights:1, foodHotel:'Niente ristoranti in zona: si mangia in albergo, al Mutiara Taman Negara.',
        stay:{name:'Mutiara Taman Negara', note:'Check-in 27 dic, check-out 28 dic', links:[{label:'Booking', href:'https://www.booking.com/Share-XoSEBJ', icon:'ext'}, {label:'File su Drive', href:'https://drive.google.com/file/d/1aQen4NWKxUREAEfdx98nwlMPTBmzCzdV/view?usp=drive_link', icon:'doc'}]},
        plan:'27 e 28 dic mezza giornata, partenza 28 dic', food:[]},
   cam:{name:'Cameron Highlands', sub:'Tanah Rata, Mossy Forest', c:'cam', dates:'28 – 29 dic', nights:1,
@@ -360,7 +360,7 @@ const DAYS = [
     {t:['17:15','19:00'], type:'do', text:'Design Society, Sea World Culture and Arts Center', note:'Shekou, architettura di Fumihiko Maki: controllate le mostre in corso, le gallerie chiudono alle 19:00. Tramonto dalle terrazze sul mare, poi due passi fino alla nave illuminata Minghua.', links:[['Design Society',16],['Nave Minghua',17]]},
     {t:['19:30','21:30'], type:'eat', text:'Cena a Shekou da 新记客家味道', note:'Bib Gourmand, 25-20 Gongyuan Road: noodles hakka e wonton. In alternativa 潮香四海 (Nanshan) oppure 润园四季椰子鸡 (Seasons), coconut chicken hotpot.', links:[['新记客家',18],['潮香四海',19],['润园四季',20]]}
   ]},
-  {d:'2026-12-23', stop:'hkg', sleep:'szx', title:'Hong Kong in giornata', items:[{leg:'sz-hk'}, {type:'do', text:'Hong Kong Island, Peak e Central'}, {type:'party', text:'Happy Wednesday a Happy Valley', status:'verificare', note:'Le corse del mercoledì sera all’ippodromo: controlla sul calendario dell’HKJC che il 23 dicembre ci sia la serata.'},
+  {d:'2026-12-23', stop:'hkg', sleep:'szx', title:'Hong Kong in giornata', items:[{leg:'sz-hk'}, {type:'do', text:'Hong Kong Island, Peak e Central'}, {type:'party', text:'Happy Wednesday a Happy Valley', note:'Le corse del mercoledì sera all’ippodromo: confermato, il 23 dicembre c’è la serata.'},
     {type:'train', text:'Ultimo treno West Kowloon → Futian verso le 23:00', status:'verificare', note:'Controllate l’orario esatto per non perderlo con l’Happy Wednesday.'},
     {type:'eat', text:'Se avete fame tardi a Shenzhen', note:'坤记兄弟牛肉店, aperto fino alle 02:00, oppure 台山佬黄鳝饭 a Shuiwei 6th Street.', links:[['坤记兄弟',21],['台山佬',22]]}]},
   {d:'2026-12-24', stop:'hkg', sleep:'szx', title:'Kowloon, poi Shenzhen', tags:['Vigilia'], sub:'Nuova architettura, droni, EV flagship e Vigilia (Nanshan)', items:[
@@ -381,7 +381,7 @@ const DAYS = [
     PROG('Mezza giornata a Kuala Lumpur', 'Arrivo alle 15:35. Cosa fare: da definire.')
   ]},
   {d:'2026-12-26', stop:'kul', sleep:'kul', title:'Kuala Lumpur', tags:['S. Stefano'], items:[PROG('Giornata intera a Kuala Lumpur')]},
-  {d:'2026-12-27', stop:'tn', sleep:'tn', title:'Verso la giungla di Taman Negara', items:[{leg:'kl-tn'}, PROG('Mezza giornata a Taman Negara'), {type:'boat', text:'Navigazione sul fiume Tembeling', status:'decidere', note:'Nel documento è “in forse”.'}]},
+  {d:'2026-12-27', stop:'tn', sleep:'tn', title:'Verso la giungla di Taman Negara', items:[{leg:'kl-tn'}, PROG('Mezza giornata a Taman Negara')]},
   {d:'2026-12-28', stop:'tn', sleep:'cam', title:'Taman Negara, poi Cameron Highlands', items:[PROG('Mezza giornata a Taman Negara', 'Check-out dal Mutiara. Cosa fare: da definire.'), {leg:'tn-cam', t:['14:00']}]},
   {d:'2026-12-29', stop:'cam', sleep:'gt', title:'Mossy Forest e arrivo a Penang', items:[{type:'do', text:'Giornata a Cameron Highlands e Mossy Forest', note:'Liberi fino al transfer delle 17:00.'}, {leg:'cam-gt', t:['17:00']}, {type:'eat', text:'Cena a George Town', note:'5 posti salvati.', go:'cibo', stop:'gt'}]},
   {d:'2026-12-30', stop:'gt', sleep:'gt', title:'George Town', items:[PROG('Giornata intera a George Town'), {type:'eat', text:'Dove mangiare', note:'5 posti salvati.', go:'cibo', stop:'gt'}]},
@@ -415,7 +415,7 @@ function buildMissing(){
     const s = STOPS[id];
     if(s.nights > 0 && s.stay === null) groups[id].push({text:'Alloggio', status:'manca', note:s.dates, go:'tappe'});
     if(!s.foodRef){
-      if(!s.food.length) groups[id].push({text:'Ristoranti', status:'manca', note:'Nessun posto salvato.', go:'cibo', stop:id});
+      if(!s.food.length && !s.foodHotel) groups[id].push({text:'Ristoranti', status:'manca', note:'Nessun posto salvato.', go:'cibo', stop:id});
       s.food.filter(f => f.status).forEach(f => groups[id].push({text:'Ristorante: '+f.n, status:f.status, note:f.note, go:'cibo', stop:id}));
     }
     (s.extra||[]).forEach(e => groups[id].push(Object.assign({go:'tappe'}, e)));
@@ -634,7 +634,7 @@ function renderStops(){
     else if(s.stay === null) stay = srow('sleep','Alloggio',(s.stayNote ? '<span class="it-note">'+esc(s.stayNote)+'</span>' : '')+'<div class="row">'+pill('manca')+'</div>');
     const plan = s.plan ? srow('plan','Piano giornate','<span>'+esc(s.plan)+'</span>'+(s.extra||[]).map(e => '<div class="row">'+pill(e.status)+'<span class="it-note">'+esc(e.text)+'</span></div>').join('')) : '';
     const fc = foodSrc.food.length;
-    const food = srow('eat','Mangiare','<div class="row">'+(fc ? '<button class="lnk" type="button" data-go="cibo" data-stop="'+(s.foodRef||id)+'">'+fc+' posti salvati</button>' : pill('manca'))+'</div>');
+    const food = srow('eat','Mangiare','<div class="row">'+(fc ? '<button class="lnk" type="button" data-go="cibo" data-stop="'+(s.foodRef||id)+'">'+fc+' posti salvati</button>' : (s.foodHotel ? '<span>Si mangia in albergo</span>' : pill('manca')))+'</div>');
     const tips = s.tips ? srow('transfer','Trasporti','<ul class="tips">'+s.tips.map(t => '<li>'+esc(t)+'</li>').join('')+'</ul>') : '';
     html += '<div class="node" style="--city:'+cityVar(id)+'"><div class="stop"><div class="stop-h"><h3 class="stop-name">'+esc(s.name)+'</h3><span class="stop-dates">'+esc(s.dates)+'</span></div>'+
       '<div class="stop-sub">'+esc(s.sub||'')+'</div>'+nights+'<div class="stop-rows">'+stay+plan+tips+food+'</div></div></div>';
@@ -656,7 +656,7 @@ function renderFood(){
     const s = STOPS[id]; if(s.foodRef) return;
     const label = id === 'kul' ? 'Kuala Lumpur <small>25 – 26 dic e 3 – 4 gen</small>' : esc(s.name)+' <small>'+esc(s.dates)+'</small>';
     html += '<section class="sec" id="food-'+id+'" style="--city:'+cityVar(id)+'"><h3 class="sec-h">'+label+'</h3><div class="list">';
-    if(!s.food.length) html += '<div class="empty">'+pill('manca')+'Nessun posto salvato per ora.</div>';
+    if(!s.food.length) html += s.foodHotel ? '<div class="empty">'+esc(s.foodHotel)+'</div>' : '<div class="empty">'+pill('manca')+'Nessun posto salvato per ora.</div>';
     s.food.forEach(f => {
       html += '<div class="rest"><div><div class="rest-n">'+esc(f.n)+'</div><div class="rest-d">'+esc(f.d)+'</div>'+
         (f.status ? pill(f.status)+'<div class="rest-d">'+esc(f.note)+'</div>' : '')+'</div>'+
