@@ -93,6 +93,7 @@ button{font:inherit;color:inherit}
 .dnum .m{font-size:13px;color:var(--muted)}
 .day.today .dnum .n{color:var(--accent)}
 .dtop{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px;color:var(--muted)}
+.bonus-h{font-size:13px;font-weight:700;color:var(--city);padding:14px 0 2px}
 .tag{font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--accent);color:var(--on-accent)}
 .tag.oggi{background:var(--ink);color:var(--bg)}
 .dtitle{font-family:var(--display);font-size:21px;font-weight:600;line-height:1.2;margin:2px 0 0;text-wrap:balance}
@@ -294,7 +295,11 @@ const STOPS = {
     {n:'Gulainya (Bib)', d:'Peranakan, 44-G Plaza Damansara, Bukit Damansara. Ricette di famiglia, tavoli anche all’aperto. Martedì–domenica. Cena del 3.', maps:GM('Gulainya Plaza Damansara Kuala Lumpur')},
     {n:'MTR 1924 (Bib)', d:'Indiano vegetariano del sud, 69 Jalan Thambipillay, Brickfields. Masala dosa e uddin vada. Tutti i giorni 8–22:30. Colazione del 4.', maps:GM('MTR 1924 Jalan Thambipillay Brickfields Kuala Lumpur')},
     {n:'Aliyaa (Bib)', d:'Srilankese, 48 Jalan Medan Setia 2, Bukit Damansara. Granchio intero, gamberi Negombo all’ananas, kuliyal. Tutti i giorni 12–15 e 18–23. Pranzo del 4.', maps:GM('Aliyaa 48 Jalan Medan Setia 2 Bukit Damansara Kuala Lumpur')},
-    {n:'Dewakan (2 stelle)', d:'Malese contemporanea, 48° piano della Naza Tower, Platinum Park, KLCC. Menu degustazione, vista sulla città. Lunedì–sabato 18–23:30. Opzione per l’ultima sera, il 4.', maps:GM('Dewakan Naza Tower Platinum Park Kuala Lumpur')}
+    {n:'Dewakan (2 stelle)', d:'Malese contemporanea, 48° piano della Naza Tower, Platinum Park, KLCC. Menu degustazione, vista sulla città. Lunedì–sabato 18–23:30. Fuori budget, solo se volete esagerare.', maps:GM('Dewakan Naza Tower Platinum Park Kuala Lumpur'), bonus:true},
+    {n:'Nasi Lemak Wanjo', d:'Malese, 8 Jalan Raja Muda Musa, Kampung Baru. Dal 1963, nasi lemak con pollo fritto, rendang e sambal di gamberi. Tutti i giorni 6–24, piatto base circa RM4. Nella cena del 4.', maps:GM('Nasi Lemak Wanjo 8 Jalan Raja Muda Musa Kampung Baru Kuala Lumpur'), bonus:true},
+    {n:'Vishal Food & Catering', d:'Banana leaf, Jalan Scott, Brickfields. Riso sulla foglia di banano con curry a volontà, circa RM15–25 a testa. Comodo dopo MTR 1924 o Anak Baba.', maps:GM('Vishal Food Catering Jalan Scott Brickfields Kuala Lumpur'), bonus:true},
+    {n:'Nasi Kandar Pelita, Jalan Ampang', d:'Mamak aperto 24 ore, vicino alle Petronas. Nasi kandar con il kuah campur, roti canai, teh tarik. Per uno spuntino a qualsiasi ora.', maps:GM('Nasi Kandar Pelita Jalan Ampang Kuala Lumpur'), bonus:true},
+    {n:'Nasi Lemak CT Garden', d:'Malese, Kampung Baru. Nasi lemak notturno, tutti i giorni 18–4. Alternativa a Wanjo se c’è coda.', maps:GM('Nasi Lemak CT Garden Kampung Baru Kuala Lumpur'), bonus:true}
   ],
        tips:['Aeroporto–hotel: Grab XL (6 posti), circa RM75–120 o più a macchina. Verificare lo spazio per cinque persone e bagagli.',
              'Metro e bus: una Touch ’n Go fisica a testa (RM10) allo sportello Rapid KL, caricata con RM20. Si passa in entrata e in uscita e la corsa (metro RM1–6) viene scalata in automatico. Ricaricare al bisogno, nessun abbonamento, Apple Wallet non supportato.',
@@ -417,11 +422,12 @@ const DAYS = [
     {t:['Pomeriggio'], type:'do', text:'Petronas Skybridge e osservatorio, poi KLCC Park', note:'Il lunedì è chiuso: oggi è l’unica occasione. Circa RM127 a persona.', status:'decidere', gmaps:[['Petronas','Petronas Twin Towers Kuala Lumpur']]},
     {t:['Cena'], type:'eat', text:'Gulainya (Bib)', note:'Peranakan, 44-G Plaza Damansara, Bukit Damansara. Ricette di famiglia, tavoli anche all’aperto.', gmaps:[['Gulainya','Gulainya Plaza Damansara Kuala Lumpur']]}
   ]},
-  {d:'2027-01-04', stop:'kul2', sleep:'kul2', title:'Ultimo giorno a Kuala Lumpur', sub:'Brickfields, templi e musei', intro:'Lunedì: Petronas chiuse.', items:[
+  {d:'2027-01-04', stop:'kul2', sleep:'kul2', title:'Ultimo giorno a Kuala Lumpur', sub:'Brickfields, templi, musei e Kampung Baru', intro:'Lunedì: Petronas chiuse.', items:[
     {t:['Colazione'], type:'eat', text:'MTR 1924 (Bib)', note:'Indiano vegetariano del sud, 69 Jalan Thambipillay, Brickfields. Masala dosa e uddin vada. Tutti i giorni 8–22:30.', gmaps:[['MTR 1924','MTR 1924 Jalan Thambipillay Brickfields Kuala Lumpur']]},
     {t:['Mattina'], type:'do', text:'Thean Hou Temple, Islamic Arts Museum, Moschea Nazionale', gmaps:[['Thean Hou','Thean Hou Temple Kuala Lumpur'],['Islamic Arts Museum','Islamic Arts Museum Malaysia']]},
     {t:['Pranzo'], type:'eat', text:'Aliyaa (Bib)', note:'Srilankese, 48 Jalan Medan Setia 2, Bukit Damansara. Granchio intero, gamberi Negombo al sugo d’ananas, kuliyal. Piccante, ma lo chef lo regola.', gmaps:[['Aliyaa','Aliyaa 48 Jalan Medan Setia 2 Bukit Damansara Kuala Lumpur']]},
-    {t:['Cena'], type:'party', text:'Cena d’addio', status:'decidere', note:'Dewakan (2 stelle, 48° piano della Naza Tower, aperto il lunedì 18–23:30, menu degustazione) oppure una cena Bib.', gmaps:[['Dewakan','Dewakan Naza Tower Platinum Park Kuala Lumpur']]}
+    {t:['Sera'], type:'do', text:'Ponte Saloma da KLCC a Kampung Baru', note:'Ponte pedonale illuminato dal KLCC al villaggio malese sotto le Petronas. Meglio al tramonto.', gmaps:[['Saloma Link','Saloma Link Bridge Kuala Lumpur']]},
+    {t:['Cena'], type:'party', text:'Cena d’addio a Kampung Baru', note:'Nasi Lemak Wanjo (tutti i giorni 6–24), poi giro tra i baracchini di Jalan Raja Muda Musa. Sotto i 20 € a testa. Il mercato notturno è solo il sabato, il lunedì no. Alternativa: banana leaf da Vishal a Brickfields.', gmaps:[['Wanjo','Nasi Lemak Wanjo 8 Jalan Raja Muda Musa Kampung Baru Kuala Lumpur'],['Vishal','Vishal Food Catering Jalan Scott Brickfields Kuala Lumpur']]}
   ]},
   {d:'2027-01-05', stop:'kul2', sleep:null, title:'Volo di ritorno', items:[{t:['06:45'], type:'transfer', text:'Grab per l’aeroporto KLIA', note:'Circa un’ora di strada.'}, {leg:'kl-dxb', t:['10:15','13:20']}, {leg:'dxb-it'}]}
 ];
@@ -692,7 +698,9 @@ function renderFood(){
     const label = id === 'kul' ? 'Kuala Lumpur <small>25 – 26 dic e 3 – 4 gen</small>' : esc(s.name)+' <small>'+esc(s.dates)+'</small>';
     html += '<section class="sec" id="food-'+id+'" style="--city:'+cityVar(id)+'"><h3 class="sec-h">'+label+'</h3><div class="list">';
     if(!s.food.length) html += s.foodHotel ? '<div class="empty">'+esc(s.foodHotel)+'</div>' : '<div class="empty">'+pill('manca')+'Nessun posto salvato per ora.</div>';
+    let bonusDone = false;
     s.food.forEach(f => {
+      if(f.bonus && !bonusDone){ bonusDone = true; html += '<div class="bonus-h">Bonus, se avanza tempo o fame</div>'; }
       html += '<div class="rest"><div><div class="rest-n">'+esc(f.n)+'</div><div class="rest-d">'+esc(f.d)+'</div>'+
         (f.status ? pill(f.status)+'<div class="rest-d">'+esc(f.note)+'</div>' : '')+'</div>'+
         (f.maps ? '<a class="lnk" href="'+esc(f.maps)+'" target="_blank" rel="noopener">'+svg('pin')+'Maps</a>' : (f.amap !== undefined ? amapLinks([f.amap]) : '<span></span>'))+'</div>';
