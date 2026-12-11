@@ -341,8 +341,8 @@ const LEGS = {
   'kl-tn':{to:'tn', mode:'transfer', text:'Transfer privato KL → Kuala Tahan', when:'27 dic, partenza alle 05:30 o alle 06:00, circa 5 ore fino al villaggio', status:'decidere', note:'Hyundai Staria di KL Starex (Mikael), RM1000. Orario di partenza da fissare con Mikael. Saldo di RM2600 al momento del ritiro, con Wise, PayPal o contanti.'},
   'tn-cam':{to:'cam', mode:'transfer', text:'Transfer privato Kuala Tahan → Cameron Highlands', when:'28 dic, partenza alle 14:00', note:'Stesso furgone e autista, RM1000.'},
   'cam-gt':{to:'gt', mode:'transfer', text:'Transfer privato Cameron Highlands → George Town', when:'29 dic, partenza alle 17:00', note:'Stesso furgone e autista, RM900.'},
-  'gt-lgk':{to:'lgk', mode:'flight', text:'Volo Penang → Langkawi', when:'31 dic, primo pomeriggio', status:'manca', note:'Il traghetto diretto Penang–Langkawi è stato cancellato. Volo di circa 40 minuti (AirAsia, Firefly) da prenotare; aeroporto di Penang a 30–40 minuti dal centro. In alternativa autobus fino a Kuala Perlis o Kuala Kedah e traghetto, ma è mezza giornata di viaggio.'},
-  'lgk-kl':{to:'kul2', mode:'flight', text:'Langkawi → Kuala Lumpur', when:'3 gen, ripartenza mattina', status:'manca', note:'Mezzo e orari da definire.'},
+  'gt-lgk':{to:'lgk', mode:'flight', text:'Volo Firefly FY2704 Penang → Langkawi', when:'31 dic, partenza 15:30, arrivo 16:10', note:'Prenotato. Circa 40 minuti di volo; l’aeroporto di Penang è a 30–40 minuti dal centro. Su questa tratta Firefly ogni tanto cancella: controllate lo stato del volo il giorno prima.'},
+  'lgk-kl':{to:'kul2', mode:'flight', text:'Volo Malaysia Airlines MH7361 Langkawi → Kuala Lumpur', when:'3 gen, partenza 09:50, arrivo 10:50', note:'Prenotato. Atterra a KLIA, Terminal 1: circa un’ora di strada fino in città.'},
   'kl-dxb':{to:'rome', mode:'flight', text:'Volo Emirates EK345 Kuala Lumpur → Dubai', when:'5 gen, partenza 10:15, arrivo 13:20 (ora di Dubai)', note:'Diretto, Airbus A350-900, 7 h 05 min, Economy Flex. Confermato.'},
   'dxb-it':{to:'rome', mode:'flight', text:'Volo Dubai → Roma o Milano', when:'5 gen', status:'manca', note:'Il volo da Dubai per l’Italia non è ancora nel documento.'}
 };
@@ -433,11 +433,11 @@ const DAYS = [
     {t:['10:00','10:45'], type:'eat', text:'Assam laksa da My Own Cafe (Bib)', note:'2 Lebuh Cannon, accanto al Khoo Kongsi. Assam laksa e involtini primavera. 10–16, solo contanti.', gmaps:[['My Own Cafe','My Own Cafe 2 Lebuh Cannon George Town']]},
     {t:['11:00','11:45'], type:'do', text:'Blue Mansion (Cheong Fatt Tze), visita guidata', status:'manca', note:'14 Lebuh Leith. Visita guidata alle 11:00, posti limitati e spesso esaurita: prenotate online. 15 minuti a piedi o 5 di Grab da Cannon Street.', gmaps:[['Blue Mansion','Cheong Fatt Tze Blue Mansion 14 Lebuh Leith George Town']]},
     {t:['12:00','13:15'], type:'eat', text:'Char koay teow da Siam Road (Bib)', note:'82 Jalan Siam, 10 minuti di Grab. Martedì–sabato 12–18, cotto sul carbone. Code anche di un’ora: uno fa la fila, gli altri aspettano nel kopitiam di fronte.', gmaps:[['Siam Road','Siam Road Char Koay Teow 82 Jalan Siam George Town']]},
-    {t:['13:30'], type:'do', text:'Ritiro valigie e Grab per l’aeroporto', note:'30–40 minuti fino all’aeroporto di Penang.'},
-    {leg:'gt-lgk'}, {type:'party', stop:'lgk', text:'Notte di Capodanno a Langkawi', status:'manca', note:'Dove festeggiare: da definire.'}]},
+    {t:['13:30'], type:'do', text:'Ritiro valigie e Grab per l’aeroporto', note:'30–40 minuti fino all’aeroporto di Penang, il volo parte alle 15:30.'},
+    {leg:'gt-lgk', t:['15:30','16:10']}, {type:'party', stop:'lgk', text:'Notte di Capodanno a Langkawi', status:'manca', note:'Dove festeggiare: da definire.'}]},
   {d:'2027-01-01', stop:'lgk', sleep:'lgk', title:'Langkawi', tags:['Capodanno'], items:[PROG('Giornata a Langkawi'), {type:'eat', text:'Dove mangiare', note:'5 posti salvati.', go:'cibo', stop:'lgk'}]},
   {d:'2027-01-02', stop:'lgk', sleep:'lgk', title:'Langkawi', items:[PROG('Giornata a Langkawi'), {type:'eat', text:'Dove mangiare', note:'5 posti salvati.', go:'cibo', stop:'lgk'}]},
-  {d:'2027-01-03', stop:'kul2', sleep:'kul2', title:'Rientro a Kuala Lumpur', sub:'Petronas e cucina peranakan', items:[{leg:'lgk-kl'},
+  {d:'2027-01-03', stop:'kul2', sleep:'kul2', title:'Rientro a Kuala Lumpur', sub:'Petronas e cucina peranakan', items:[{leg:'lgk-kl', t:['09:50','10:50']},
     {t:['Pranzo'], type:'eat', text:'Roti by d’Tandoor (Bib)', note:'Indiano del nord, 82 Jalan Damai, off Jalan Ampang, vicino alle Petronas. Butter chicken masala, naan, kulfi. La domenica aperto senza pausa 11–22:30.', gmaps:[['d’Tandoor','Roti by d Tandoor 82 Jalan Damai Kuala Lumpur']]},
     {t:['Pomeriggio'], type:'do', text:'Petronas Skybridge e osservatorio, poi KLCC Park', note:'Il lunedì è chiuso: oggi è l’unica occasione. Circa RM127 a persona.', status:'decidere', gmaps:[['Petronas','Petronas Twin Towers Kuala Lumpur']]},
     {t:['Cena'], type:'eat', text:'Gulainya (Bib)', note:'Peranakan, 44-G Plaza Damansara, Bukit Damansara. Ricette di famiglia, tavoli anche all’aperto.', gmaps:[['Gulainya','Gulainya Plaza Damansara Kuala Lumpur']]}
@@ -669,7 +669,7 @@ function renderDays(){
       '<h3 class="dtitle">'+esc(day.title)+'</h3>'+(day.sub ? '<div class="dsub">'+esc(day.sub)+'</div>' : '')+(where ? '<div class="dwhere">'+where+'</div>' : '')+(day.intro ? '<div class="dintro">'+esc(day.intro)+'</div>' : '')+
       '<ul class="items">'+day.items.map(itemHTML).join('')+sleepHTML(day)+'</ul></div></article>';
   });
-  html += '</div><p class="foot">Fonte: <a href="'+DOC_URL+'" target="_blank" rel="noopener">Programma di viaggio – Malaysia</a><br>Aggiornato al 24 nov 2026</p>';
+  html += '</div><p class="foot">Fonte: <a href="'+DOC_URL+'" target="_blank" rel="noopener">Programma di viaggio – Malaysia</a><br>Aggiornato al 10 dic 2026</p>';
   document.getElementById('v-giorni').innerHTML = html;
 }
 
